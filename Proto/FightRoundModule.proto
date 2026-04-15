@@ -1,0 +1,29 @@
+﻿syntax = "proto3";
+option csharp_namespace = "ServerLogic.Modules.Protobuf.Generated";
+
+import "FightModule.proto";
+
+message FightOperationCardInfo {
+    int32 uid = 1;
+    int32 skillId = 2;
+    int32 arcanistId = 3;
+    int32 belongId = 4;
+}
+
+message FightOperationInfo {
+    int32 type = 1;
+    int32 param1 = 2;
+    int32 param2 = 3;
+    FightOperationCardInfo data = 4;
+}
+
+message RoundStartRequest {
+    repeated FightOperationInfo operations = 1;
+}
+
+message RoundStartReply {
+    FightInfo fight = 1;
+    FightRoundInfo round = 2;
+    repeated FightCardInfo beforeCardList = 3;
+    bool finished = 4;
+}
